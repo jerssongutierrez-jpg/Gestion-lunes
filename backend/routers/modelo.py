@@ -71,19 +71,14 @@ def modelo_random_forest_endpoint(f: FilterParams = Depends()):
         LIMIT 50000
     """).df()
 
-    rf, metrics = modelo_random_forest(df, max_samples=50000)
+    rf, metrics, feature_names = modelo_random_forest(df, max_samples=50000)
     if rf is None:
         return {"error": "Datos insuficientes para entrenar el modelo"}
-
-    import pandas as pd
-    features = ["genero", "zona", "estrato", "acceso_internet", "nivel_educ_padre", "anio"]
-    X_dummy = pd.get_dummies(df[features], drop_first=True)
-    X_dummy = X_dummy.loc[:, X_dummy.nunique() > 1]
 
     feature_importance = sorted(
         [
             {"feature": feat, "importance": round(float(imp), 4)}
-            for feat, imp in zip(X_dummy.columns, rf.feature_importances_)
+            for feat, imp in zip(feature_names, rf.feature_importances_)
         ],
         key=lambda x: x["importance"],
         reverse=True,

@@ -27,10 +27,10 @@ def build_where(
         munis = ", ".join(f"'{m.replace(chr(39), chr(39)*2)}'" for m in municipalities)
         clauses.append(f"municipio IN ({munis})")
     if genders:
-        gens = ", ".join(f"'{g}'" for g in genders)
+        gens = ", ".join(f"'{g.replace(chr(39), chr(39)*2)}'" for g in genders)
         clauses.append(f"genero IN ({gens})")
     if zones:
-        zs = ", ".join(f"'{z}'" for z in zones)
+        zs = ", ".join(f"'{z.replace(chr(39), chr(39)*2)}'" for z in zones)
         clauses.append(f"zona IN ({zs})")
     if strata:
         sts = ", ".join(f"'{s.replace(chr(39), chr(39)*2)}'" for s in strata)

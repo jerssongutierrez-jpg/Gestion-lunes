@@ -80,7 +80,7 @@ def modelo_random_forest(
 
     cols_needed = features + [target]
     if any(c not in df.columns for c in cols_needed):
-        return None, None
+        return None, None, None
 
     d = (
         df[df["anio"] >= 2014][cols_needed]
@@ -88,7 +88,7 @@ def modelo_random_forest(
         .copy()
     )
     if len(d) < 200:
-        return None, None
+        return None, None, None
 
     if len(d) > max_samples:
         d = d.sample(max_samples, random_state=random_state)
@@ -121,7 +121,7 @@ def modelo_random_forest(
         "n_train": len(X_train),
         "n_test": len(X_test),
     }
-    return rf, metrics
+    return rf, metrics, list(X.columns)
 
 
 # ---------------------------------------------------------------------------
@@ -180,4 +180,6 @@ def varianza_entre_instituciones_por_area(df: pd.DataFrame) -> pd.DataFrame:
             continue
         inst_mean = df.groupby("nombre_inst", as_index=False)[col].mean()
         rows.append({"area": label, "varianza": inst_mean[col].var(skipna=True)})
+    if not rows:
+        return pd.DataFrame(columns=["area", "varianza"])
     return pd.DataFrame(rows).sort_values("varianza", ascending=False)

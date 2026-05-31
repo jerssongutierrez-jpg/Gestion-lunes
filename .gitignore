@@ -60,3 +60,12 @@ data/processed/*
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+
+CLAUDE.md
+.claude/
+docs/stitch
+docs/superpowers
+.playwright-mcp
+.superpowers
+data/raw

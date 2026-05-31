@@ -8,7 +8,7 @@ router = APIRouter()
 
 @router.get("/instituciones/ranking")
 def instituciones_ranking(
-    top_n: int = Query(default=20, ge=1, le=200),
+    top_n: int = Query(default=20, ge=1, le=1000),
     f: FilterParams = Depends(),
 ):
     where = f.to_where()

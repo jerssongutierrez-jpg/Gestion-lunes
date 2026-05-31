@@ -10,13 +10,13 @@ def tendencias_global(f: FilterParams = Depends()):
     where = f.to_where()
     conn = get_conn()
     rows = conn.execute(f"""
-        SELECT anio, AVG(puntaje_global) as promedio
+        SELECT anio, AVG(puntaje_global) as promedio, COUNT(*) as n_estudiantes
         FROM '{PARQUET}'
         WHERE {where} AND anio >= 2014 AND puntaje_global IS NOT NULL
         GROUP BY anio
         ORDER BY anio
     """).fetchall()
-    return [{"anio": r[0], "promedio": round(r[1], 2)} for r in rows]
+    return [{"anio": r[0], "promedio": round(r[1], 2), "n_estudiantes": r[2]} for r in rows]
 
 
 @router.get("/tendencias/ingles")

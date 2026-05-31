@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — Stitch design tokens */
+  --color-surface: #0e1515;
+  --color-surface-container-low: #161d1d;
+  --color-surface-container: #1a2121;
+  --color-surface-container-high: #242b2b;
+  --color-surface-container-highest: #2f3636;
+  --color-on-surface: #dde4e3;
+  --color-on-surface-variant: #bac9c9;
+  --color-primary: #55eff4;
+  --color-primary-container: #27d2d7;
+  --color-secondary: #4edea3;
+  --color-secondary-container: #00a572;
+  --color-on-secondary: #003824;
+  --color-tertiary: #ffd1a5;
+  --color-error: #ffb4ab;
+  --color-outline-variant: #3c494a;
+  --color-outline: #859394;
+
+  /* Typography */
+  --font-family-sans: 'Geist Sans', sans-serif;
+  --font-family-mono: 'Geist Mono', monospace;
+
+  /* Border radius — Stitch tokens */
+  --radius: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+}
+
+@layer base {
+  html, body, #root {
+    background-color: #0e1515;
+    color: #dde4e3;
+    font-family: 'Geist Sans', sans-serif;
+    min-height: 100vh;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Custom text size utilities for Stitch type scale */
+.text-label-caps {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.text-data-sm {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.text-data-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.text-headline-md {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.text-data-lg {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Focus rings — accessibility */
+:focus-visible {
+  outline: 2px solid #55eff4;
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #161d1d; }
+::-webkit-scrollbar-thumb { background: #3c494a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #859394; }
